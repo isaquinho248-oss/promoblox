@@ -1,127 +1,447 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PromoBlox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScriptZone</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b0918;color:white;font-family:Arial}
-header{text-align:center;padding:28px 10px;background:linear-gradient(120deg,#50118c,#123b61)}
-h1{font-size:34px;margin:0}
-h1 span{color:#42eaff}
-header p{color:#ddd}
-main{max-width:950px;margin:auto;padding:16px}
-input{width:100%;padding:15px;border-radius:12px;border:1px solid #8052c5;background:#19152b;color:white;font-size:16px}
-nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
-nav button{padding:10px 15px;border:1px solid #68449c;border-radius:20px;background:#19152b;color:white}
-nav button.active{background:#813de0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.card{background:#1b1730;border:1px solid #49366a;border-radius:14px;padding:15px}
-.card h3{margin:7px 0}
-.category{color:#42eaff;font-size:12px}
-.code{background:#0e0c1b;padding:12px;border-radius:10px;margin-top:10px}
-.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.copy{background:#8245df;color:white;border:0;border-radius:8px;padding:9px}
-.info{color:#bbb;font-size:13px;line-height:1.5}
-.notice{background:#251b3b;padding:14px;border-radius:12px;margin:15px 0;font-size:13px}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050505;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #888;
+}
+
+header small {
+  color: #aaa;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.hero {
+  padding: 35px 0;
+}
+
+.hero h1 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.5;
+}
+
+.search {
+  width: 100%;
+  padding: 15px;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  margin: 20px 0;
+  font-size: 15px;
+}
+
+.categories {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.categories button {
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: white;
+  color: black;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #101010;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 42px;
+}
+
+.tag {
+  display: inline-block;
+  color: #bbb;
+  font-size: 11px;
+  border: 1px solid #444;
+  padding: 5px 8px;
+  border-radius: 5px;
+  margin: 12px 0;
+}
+
+pre {
+  background: #050505;
+  border: 1px solid #292929;
+  padding: 12px;
+  border-radius: 6px;
+  color: #ddd;
+  font-size: 11px;
+  overflow: auto;
+  max-height: 180px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: #ccc;
+}
+
+.empty {
+  color: #aaa;
+  padding: 30px 0;
+  display: none;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 35px 15px;
+  border-top: 1px solid #292929;
+  margin-top: 45px;
+  font-size: 13px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>PROMO<span>BLOX</span> 🎮</h1>
-<p>Seu portal de códigos gamer</p>
+  <div class="logo">Script<span>Zone</span></div>
+  <small>Biblioteca Luau</small>
 </header>
 
-<main>
-<input id="search" placeholder="🔎 Pesquisar jogos...">
+<main class="container">
 
-<nav>
-<button class="active" data-filter="Todos">Todos</button>
-<button data-filter="Roblox">Roblox</button>
-<button data-filter="Free Fire">Free Fire</button>
-<button data-filter="Outros">Outros</button>
-</nav>
+  <section class="hero">
+    <h1>Encontre seu script.</h1>
+    <p>Uma biblioteca de códigos para criar e personalizar suas próprias experiências no Roblox Studio.</p>
+  </section>
 
-<div class="notice">
-🎁 Encontre jogos e códigos promocionais em um só lugar.
-Códigos precisam ser conferidos antes de serem marcados como ativos.
-</div>
+  <input
+    class="search"
+    id="search"
+    placeholder="Pesquisar scripts..."
+    oninput="renderScripts()"
+  >
 
-<h2>🔥 Jogos e códigos</h2>
-<div id="games" class="grid"></div>
+  <div class="categories">
+    <button class="active" onclick="setCategory('Todos', this)">Todos</button>
+    <button onclick="setCategory('Sistemas', this)">Sistemas</button>
+    <button onclick="setCategory('Construção', this)">Construção</button>
+    <button onclick="setCategory('Interação', this)">Interação</button>
+  </div>
+
+  <section class="grid" id="scripts"></section>
+  <p class="empty" id="empty">Nenhum script encontrado.</p>
+
 </main>
 
+<footer>
+  ScriptZone © 2026 — Biblioteca de scripts Luau.
+  <br><br>
+  Códigos para projetos próprios no Roblox Studio.
+</footer>
+
 <script>
-const jogos=[
-{name:"Blox Fruits",cat:"Roblox",codes:[]},
-{name:"99 Nights in the Forest",cat:"Roblox",codes:[]},
-{name:"Steal a Brainrot",cat:"Roblox",codes:[]},
-{name:"RIVALS",cat:"Roblox",codes:[]},
-{name:"DOORS",cat:"Roblox",codes:[]},
-{name:"Evade",cat:"Roblox",codes:[]},
-{name:"Brookhaven",cat:"Roblox",codes:[]},
-{name:"Murder Mystery 2",cat:"Roblox",codes:[]},
-{name:"Dress To Impress",cat:"Roblox",codes:[]},
-{name:"King Legacy",cat:"Roblox",codes:[]},
-{name:"Bee Swarm Simulator",cat:"Roblox",codes:[]},
-{name:"Free Fire",cat:"Free Fire",codes:[]},
-{name:"Minecraft",cat:"Outros",codes:[]},
-{name:"Fortnite",cat:"Outros",codes:[]},
-{name:"Rocket League",cat:"Outros",codes:[]}
+const database = [
+
+{
+  name: "Sistema de moedas",
+  category: "Sistemas",
+  description: "Cria um placar de moedas para cada jogador.",
+  location: "ServerScriptService",
+  code: `local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+
+    local coins = Instance.new("IntValue")
+    coins.Name = "Moedas"
+    coins.Value = 0
+    coins.Parent = leaderstats
+end)`
+},
+
+{
+  name: "Moeda coletável",
+  category: "Interação",
+  description: "Permite coletar uma moeda e ganhar pontos.",
+  location: "Script dentro da peça Coin",
+  code: `local coin = script.Parent
+local Players = game:GetService("Players")
+local debounce = {}
+
+coin.Touched:Connect(function(hit)
+    local character = hit.Parent
+    local player = Players:GetPlayerFromCharacter(character)
+
+    if not player or debounce[player] then
+        return
+    end
+
+    local stats = player:FindFirstChild("leaderstats")
+    local coins = stats and stats:FindFirstChild("Moedas")
+
+    if coins then
+        debounce[player] = true
+        coins.Value = coins.Value + 1
+        coin:Destroy()
+    end
+end)`
+},
+
+{
+  name: "Porta automática",
+  category: "Interação",
+  description: "Cria uma porta que abre e fecha com interação.",
+  location: "Script dentro da peça da porta",
+  code: `local door = script.Parent
+
+local prompt = Instance.new("ProximityPrompt")
+prompt.ActionText = "Abrir / Fechar"
+prompt.ObjectText = "Porta"
+prompt.Parent = door
+
+local opened = false
+
+prompt.Triggered:Connect(function(player)
+    opened = not opened
+
+    door.Transparency = opened and 0.7 or 0
+    door.CanCollide = not opened
+end)`
+},
+
+{
+  name: "Plataforma móvel",
+  category: "Construção",
+  description: "Faz uma plataforma se movimentar entre dois pontos.",
+  location: "Script dentro da plataforma",
+  code: `local TweenService = game:GetService("TweenService")
+local platform = script.Parent
+
+local startPosition = platform.Position
+local endPosition = startPosition + Vector3.new(0, 12, 0)
+
+local info = TweenInfo.new(
+    3,
+    Enum.EasingStyle.Sine,
+    Enum.EasingDirection.InOut
+)
+
+while true do
+    local up = TweenService:Create(
+        platform,
+        info,
+        {Position = endPosition}
+    )
+    up:Play()
+    up.Completed:Wait()
+
+    local down = TweenService:Create(
+        platform,
+        info,
+        {Position = startPosition}
+    )
+    down:Play()
+    down.Completed:Wait()
+end`
+},
+
+{
+  name: "Checkpoint",
+  category: "Construção",
+  description: "Salva o último checkpoint tocado durante a partida.",
+  location: "ServerScriptService",
+  code: `local Players = game:GetService("Players")
+local checkpoints = workspace:WaitForChild("Checkpoints")
+
+for _, checkpoint in ipairs(checkpoints:GetChildren()) do
+    checkpoint.Touched:Connect(function(hit)
+        local character = hit.Parent
+        local player = Players:GetPlayerFromCharacter(character)
+
+        if player then
+            player:SetAttribute(
+                "CheckpointPosition",
+                checkpoint.Position
+            )
+        end
+    end)
+end
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local position = player:GetAttribute("CheckpointPosition")
+
+        if position then
+            local root = character:WaitForChild("HumanoidRootPart")
+            root.CFrame = CFrame.new(position + Vector3.new(0, 5, 0))
+        end
+    end)
+end)`
+}
+
 ];
 
-let filtro="Todos";
+let currentCategory = "Todos";
 
-function mostrar(){
-const busca=document.getElementById("search").value.toLowerCase();
-const area=document.getElementById("games");
-area.innerHTML="";
+function setCategory(category, button) {
+  currentCategory = category;
 
-jogos.filter(j=>{
-return (filtro==="Todos"||j.cat===filtro)&&
-j.name.toLowerCase().includes(busca);
-}).forEach(j=>{
-const card=document.createElement("div");
-card.className="card";
-card.innerHTML=`<div class="category">${j.cat}</div>
-<h3>🎮 ${j.name}</h3>`;
+  document.querySelectorAll(".categories button").forEach(btn => {
+    btn.classList.remove("active");
+  });
 
-if(j.codes.length===0){
-card.innerHTML+=`<p class="info">Nenhum código ativo confirmado cadastrado ainda.</p>`;
+  button.classList.add("active");
+  renderScripts();
 }
 
-j.codes.forEach(c=>{
-const item=document.createElement("div");
-item.className="code";
-item.innerHTML=`<div class="line"><strong></strong><button class="copy">COPIAR</button></div>`;
-item.querySelector("strong").textContent=c.code;
-item.querySelector("button").onclick=()=>{
-navigator.clipboard.writeText(c.code);
-item.querySelector("button").textContent="COPIADO ✓";
-};
-card.appendChild(item);
-});
-area.appendChild(card);
-});
+function renderScripts() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const container = document.getElementById("scripts");
+  const empty = document.getElementById("empty");
 
-if(!area.children.length){
-area.innerHTML="<p>Nenhum jogo encontrado.</p>";
+  container.innerHTML = "";
+
+  const filtered = database.filter(item => {
+    const matchesCategory =
+      currentCategory === "Todos" ||
+      item.category === currentCategory;
+
+    const matchesSearch =
+      item.name.toLowerCase().includes(search) ||
+      item.description.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  empty.style.display = filtered.length ? "none" : "block";
+
+  filtered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = item.category;
+
+    const location = document.createElement("p");
+    location.style.margin = "10px 0";
+    location.textContent = "Local: " + item.location;
+
+    const pre = document.createElement("pre");
+    pre.textContent = item.code;
+
+    const copy = document.createElement("button");
+    copy.className = "copy";
+    copy.textContent = "COPIAR CÓDIGO";
+
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(item.code);
+        copy.textContent = "COPIADO!";
+      } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = item.code;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        copy.textContent = "COPIADO!";
+      }
+
+      setTimeout(() => {
+        copy.textContent = "COPIAR CÓDIGO";
+      }, 1800);
+    });
+
+    card.append(title, description, tag, location, pre, copy);
+    container.appendChild(card);
+  });
 }
-}
 
-document.getElementById("search").addEventListener("input",mostrar);
-
-document.querySelectorAll("nav button").forEach(b=>{
-b.onclick=()=>{
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-filtro=b.dataset.filter;
-mostrar();
-};
-});
-
-mostrar();
+renderScripts();
 </script>
+
 </body>
 </html>
