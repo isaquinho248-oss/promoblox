@@ -1,319 +1,127 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b18">
-<title>PromoBlox | Universo Gamer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PromoBlox</title>
 <style>
-:root {
-  --bg:#090b18;
-  --panel:#12162a;
-  --purple:#8b5cf6;
-  --cyan:#22d3ee;
-  --text:#f4f4ff;
-  --muted:#a6abc5;
-}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#090b18ed;backdrop-filter:blur(12px);
-  border-bottom:1px solid #252944;
-}
-.nav{
-  max-width:1150px;margin:auto;padding:17px 20px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;
-}
-.logo{font-size:25px;font-weight:900}
-.logo span{color:var(--cyan)}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover{color:var(--cyan)}
-.hero{
-  max-width:1150px;margin:auto;padding:75px 20px 55px;
-  text-align:center;
-  background:radial-gradient(ellipse at 50% 30%,#39216b66,transparent 65%);
-}
-.tag{
-  display:inline-block;padding:8px 14px;border-radius:30px;
-  color:var(--cyan);background:#22d3ee15;
-  border:1px solid #22d3ee55;font-size:12px;
-}
-h1{font-size:clamp(38px,7vw,68px);margin:20px 0 12px}
-h1 span{
-  background:linear-gradient(90deg,var(--purple),var(--cyan));
-  -webkit-background-clip:text;color:transparent;
-}
-.hero p{color:var(--muted);line-height:1.7;max-width:620px;margin:0 auto 25px}
-.button{
-  display:inline-block;background:linear-gradient(90deg,var(--purple),#5b7cff);
-  color:white;text-decoration:none;padding:13px 22px;
-  border-radius:12px;font-weight:bold;border:0;cursor:pointer;
-}
-.section{max-width:1150px;margin:auto;padding:35px 20px}
-.section-title{font-size:27px;margin:0 0 8px}
-.subtitle{color:var(--muted);margin:0 0 24px;line-height:1.5}
-.search{
-  width:100%;padding:15px 17px;border-radius:12px;
-  border:1px solid #303653;background:var(--panel);
-  color:white;font-size:16px;outline:none;margin-bottom:17px;
-}
-.search:focus{border-color:var(--cyan)}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.filter{
-  padding:9px 15px;border-radius:30px;
-  background:var(--panel);border:1px solid #303653;
-  color:var(--muted);cursor:pointer;
-}
-.filter.active,.filter:hover{
-  background:#8b5cf622;color:var(--cyan);border-color:var(--purple);
-}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:17px;
-}
-.card{
-  background:linear-gradient(145deg,#171c35,#101326);
-  border:1px solid #292f4d;border-radius:17px;
-  padding:19px;transition:.2s;
-}
-.card:hover{transform:translateY(-4px);border-color:var(--purple)}
-.game-icon{
-  height:110px;border-radius:12px;
-  display:grid;place-items:center;font-size:53px;
-  background:linear-gradient(135deg,#39216b,#152c50);
-  margin-bottom:16px;
-}
-.card h3{margin:0 0 9px;font-size:19px}
-.card p{color:var(--muted);font-size:14px;line-height:1.55;min-height:43px}
-.card a{
-  display:inline-block;margin-top:8px;color:var(--cyan);
-  text-decoration:none;font-weight:bold;font-size:14px;
-}
-.card a:hover{text-decoration:underline}
-.code-card{
-  background:var(--panel);border:1px solid #303653;
-  border-radius:15px;padding:18px;
-}
-.code-card h3{margin:0 0 8px}
-.code-card p{color:var(--muted);font-size:14px;line-height:1.5}
-.status{
-  display:inline-block;background:#f59e0b20;color:#fbbf24;
-  border-radius:20px;padding:6px 10px;font-size:11px;
-}
-.notice{
-  padding:17px;border-radius:12px;
-  background:#22d3ee10;border:1px solid #22d3ee44;
-  color:#c9f7ff;line-height:1.6;font-size:14px;
-}
-footer{
-  border-top:1px solid #252944;text-align:center;
-  padding:30px 20px;color:var(--muted);font-size:13px;
-}
-.empty{color:var(--muted);padding:25px 0}
-@media(max-width:600px){
-  .nav{justify-content:center}
-  nav{justify-content:center}
-  .hero{padding-top:55px}
-  .section{padding-top:25px}
-}
+body{margin:0;background:#0b0918;color:white;font-family:Arial}
+header{text-align:center;padding:28px 10px;background:linear-gradient(120deg,#50118c,#123b61)}
+h1{font-size:34px;margin:0}
+h1 span{color:#42eaff}
+header p{color:#ddd}
+main{max-width:950px;margin:auto;padding:16px}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #8052c5;background:#19152b;color:white;font-size:16px}
+nav{display:flex;gap:8px;overflow:auto;margin:15px 0}
+nav button{padding:10px 15px;border:1px solid #68449c;border-radius:20px;background:#19152b;color:white}
+nav button.active{background:#813de0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:#1b1730;border:1px solid #49366a;border-radius:14px;padding:15px}
+.card h3{margin:7px 0}
+.category{color:#42eaff;font-size:12px}
+.code{background:#0e0c1b;padding:12px;border-radius:10px;margin-top:10px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.copy{background:#8245df;color:white;border:0;border-radius:8px;padding:9px}
+.info{color:#bbb;font-size:13px;line-height:1.5}
+.notice{background:#251b3b;padding:14px;border-radius:12px;margin:15px 0;font-size:13px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="nav">
-    <div class="logo">PROMO<span>BLOX</span> 🎮</div>
-    <nav>
-      <a href="#inicio">Início</a>
-      <a href="#jogos">Jogos</a>
-      <a href="#codigos">Códigos</a>
-      <a href="#sobre">Sobre</a>
-    </nav>
-  </div>
+<h1>PROMO<span>BLOX</span> 🎮</h1>
+<p>Seu portal de códigos gamer</p>
 </header>
 
 <main>
-<section class="hero" id="inicio">
-  <span class="tag">⚡ SEU UNIVERSO GAMER</span>
-  <h1>Explore o mundo dos <span>games!</span></h1>
-  <p>
-    Descubra jogos, encontre novidades e acompanhe códigos
-    promocionais em um só lugar. Seu próximo jogo começa aqui!
-  </p>
-  <a class="button" href="#jogos">EXPLORAR JOGOS</a>
-</section>
+<input id="search" placeholder="🔎 Pesquisar jogos...">
 
-<section class="section" id="jogos">
-  <h2 class="section-title">🎮 Catálogo de jogos</h2>
-  <p class="subtitle">Encontre seu próximo jogo favorito.</p>
+<nav>
+<button class="active" data-filter="Todos">Todos</button>
+<button data-filter="Roblox">Roblox</button>
+<button data-filter="Free Fire">Free Fire</button>
+<button data-filter="Outros">Outros</button>
+</nav>
 
-  <input class="search" id="search" type="search"
-    placeholder="🔎 Pesquisar jogos..." aria-label="Pesquisar jogos">
+<div class="notice">
+🎁 Encontre jogos e códigos promocionais em um só lugar.
+Códigos precisam ser conferidos antes de serem marcados como ativos.
+</div>
 
-  <div class="filters">
-    <button class="filter active" data-category="todos">Todos</button>
-    <button class="filter" data-category="aventura">Aventura</button>
-    <button class="filter" data-category="acao">Ação</button>
-    <button class="filter" data-category="construcao">Construção</button>
-    <button class="filter" data-category="online">Online</button>
-  </div>
-
-  <div class="grid" id="games"></div>
-  <p class="empty" id="empty" hidden>Nenhum jogo encontrado.</p>
-</section>
-
-<section class="section" id="codigos">
-  <h2 class="section-title">🎁 Códigos promocionais</h2>
-  <p class="subtitle">Acompanhe informações sobre recompensas dos jogos.</p>
-
-  <div class="grid">
-    <article class="code-card">
-      <h3>🎮 Roblox</h3>
-      <p>Confira eventos e possíveis recompensas nos canais oficiais.</p>
-      <span class="status">Consulte a fonte oficial</span>
-      <p><a href="https://www.roblox.com/" target="_blank" rel="noopener">Site oficial ↗</a></p>
-    </article>
-
-    <article class="code-card">
-      <h3>⛏️ Minecraft</h3>
-      <p>Acompanhe novidades, eventos e conteúdos do jogo.</p>
-      <span class="status">Consulte a fonte oficial</span>
-      <p><a href="https://www.minecraft.net/" target="_blank" rel="noopener">Site oficial ↗</a></p>
-    </article>
-
-    <article class="code-card">
-      <h3>🌌 Fortnite</h3>
-      <p>Veja notícias e informações sobre eventos e recompensas.</p>
-      <span class="status">Consulte a fonte oficial</span>
-      <p><a href="https://www.fortnite.com/" target="_blank" rel="noopener">Site oficial ↗</a></p>
-    </article>
-  </div>
-
-  <div class="notice" style="margin-top:20px">
-    ⚠️ Atenção: nenhum código é garantido como ativo sem verificação.
-    Nunca compartilhe sua senha para receber recompensas.
-  </div>
-</section>
-
-<section class="section" id="sobre">
-  <h2 class="section-title">🚀 Sobre o PromoBlox</h2>
-  <p class="subtitle">
-    O PromoBlox é um espaço para descobrir jogos, acessar páginas oficiais
-    e acompanhar novidades do universo gamer.
-  </p>
-  <div class="notice">
-    Novos jogos e informações podem ser adicionados ao catálogo.
-    Os links levam aos sites oficiais de cada jogo.
-  </div>
-</section>
+<h2>🔥 Jogos e códigos</h2>
+<div id="games" class="grid"></div>
 </main>
 
-<footer>
-  <div class="logo">PROMO<span>BLOX</span> 🎮</div>
-  <p>Feito para quem ama o universo dos games.</p>
-  <p>© <span id="year"></span> PromoBlox. Projeto independente,
-  sem vínculo oficial com as empresas dos jogos.</p>
-</footer>
-
 <script>
-const games = [
-  {
-    name:"Roblox",icon:"🧱",category:"online",
-    description:"Explore experiências criadas por jogadores.",
-    url:"https://www.roblox.com/"
-  },
-  {
-    name:"Minecraft",icon:"⛏️",category:"construcao",
-    description:"Construa, explore e descubra novos mundos.",
-    url:"https://www.minecraft.net/"
-  },
-  {
-    name:"Fortnite",icon:"🌌",category:"acao",
-    description:"Entre em partidas e explore diferentes modos.",
-    url:"https://www.fortnite.com/"
-  },
-  {
-    name:"Free Fire",icon:"🔥",category:"acao",
-    description:"Conheça o jogo e suas novidades.",
-    url:"https://ff.garena.com/"
-  },
-  {
-    name:"Rocket League",icon:"🚗",category:"online",
-    description:"Futebol e carros em partidas eletrizantes.",
-    url:"https://www.rocketleague.com/"
-  },
-  {
-    name:"Stardew Valley",icon:"🌱",category:"aventura",
-    description:"Explore uma vida tranquila no campo.",
-    url:"https://www.stardewvalley.net/"
-  }
+const jogos=[
+{name:"Blox Fruits",cat:"Roblox",codes:[]},
+{name:"99 Nights in the Forest",cat:"Roblox",codes:[]},
+{name:"Steal a Brainrot",cat:"Roblox",codes:[]},
+{name:"RIVALS",cat:"Roblox",codes:[]},
+{name:"DOORS",cat:"Roblox",codes:[]},
+{name:"Evade",cat:"Roblox",codes:[]},
+{name:"Brookhaven",cat:"Roblox",codes:[]},
+{name:"Murder Mystery 2",cat:"Roblox",codes:[]},
+{name:"Dress To Impress",cat:"Roblox",codes:[]},
+{name:"King Legacy",cat:"Roblox",codes:[]},
+{name:"Bee Swarm Simulator",cat:"Roblox",codes:[]},
+{name:"Free Fire",cat:"Free Fire",codes:[]},
+{name:"Minecraft",cat:"Outros",codes:[]},
+{name:"Fortnite",cat:"Outros",codes:[]},
+{name:"Rocket League",cat:"Outros",codes:[]}
 ];
 
-let selectedCategory = "todos";
+let filtro="Todos";
 
-function renderGames(){
-  const search = document.getElementById("search").value.toLowerCase();
-  const filtered = games.filter(game =>
-    (selectedCategory === "todos" ||
-     game.category === selectedCategory) &&
-    game.name.toLowerCase().includes(search)
-  );
+function mostrar(){
+const busca=document.getElementById("search").value.toLowerCase();
+const area=document.getElementById("games");
+area.innerHTML="";
 
-  const container = document.getElementById("games");
-  container.innerHTML = "";
+jogos.filter(j=>{
+return (filtro==="Todos"||j.cat===filtro)&&
+j.name.toLowerCase().includes(busca);
+}).forEach(j=>{
+const card=document.createElement("div");
+card.className="card";
+card.innerHTML=`<div class="category">${j.cat}</div>
+<h3>🎮 ${j.name}</h3>`;
 
-  filtered.forEach(game => {
-    const card = document.createElement("article");
-    card.className = "card";
-
-    const icon = document.createElement("div");
-    icon.className = "game-icon";
-    icon.textContent = game.icon;
-
-    const title = document.createElement("h3");
-    title.textContent = game.name;
-
-    const description = document.createElement("p");
-    description.textContent = game.description;
-
-    const link = document.createElement("a");
-    link.href = game.url;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.textContent = "Acessar site oficial ↗";
-
-    card.append(icon,title,description,link);
-    container.appendChild(card);
-  });
-
-  document.getElementById("empty").hidden = filtered.length !== 0;
+if(j.codes.length===0){
+card.innerHTML+=`<p class="info">Nenhum código ativo confirmado cadastrado ainda.</p>`;
 }
 
-document.getElementById("search").addEventListener("input",renderGames);
-
-document.querySelectorAll(".filter").forEach(button => {
-  button.addEventListener("click",() => {
-    document.querySelectorAll(".filter").forEach(item =>
-      item.classList.remove("active")
-    );
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-    renderGames();
-  });
+j.codes.forEach(c=>{
+const item=document.createElement("div");
+item.className="code";
+item.innerHTML=`<div class="line"><strong></strong><button class="copy">COPIAR</button></div>`;
+item.querySelector("strong").textContent=c.code;
+item.querySelector("button").onclick=()=>{
+navigator.clipboard.writeText(c.code);
+item.querySelector("button").textContent="COPIADO ✓";
+};
+card.appendChild(item);
+});
+area.appendChild(card);
 });
 
-document.getElementById("year").textContent = new Date().getFullYear();
-renderGames();
-</script>
+if(!area.children.length){
+area.innerHTML="<p>Nenhum jogo encontrado.</p>";
+}
+}
 
+document.getElementById("search").addEventListener("input",mostrar);
+
+document.querySelectorAll("nav button").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+filtro=b.dataset.filter;
+mostrar();
+};
+});
+
+mostrar();
+</script>
 </body>
-    </html>
-    
+</html>
